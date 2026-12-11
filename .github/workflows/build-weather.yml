@@ -19,12 +19,19 @@ jobs:
           distribution: temurin
           java-version: "21"
       - uses: gradle/actions/setup-gradle@v4
-      - name: Build debug APK
+      - name: Create temporary release signing key
+        run: |
+          keytool -genkeypair -v -keystore "$RUNNER_TEMP/homie-release.jks" -storepass homie123 -keypass homie123 -alias homie -keyalg RSA -keysize 2048 -validity 3650 -dname "CN=Homie, OU=Local Build, O=Homie, C=US"
+      - name: Build optimized release APK
         run: |
           chmod +x gradlew
-          ./gradlew :app:assembleDebug --no-daemon
+          export RELEASE_KEYSTORE_FILE="$RUNNER_TEMP/homie-release.jks"
+          export RELEASE_KEYSTORE_PASSWORD=homie123
+          export RELEASE_KEY_ALIAS=homie
+          export RELEASE_KEY_PASSWORD=homie123
+          ./gradlew :app:assembleRelease --no-daemon
       - uses: actions/upload-artifact@v4
         with:
-          name: homie-kokshetau-debug-apk
-          path: app/build/outputs/apk/debug/*.apk
+          name: homie-kokshetau-release-apk
+          path: app/build/outputs/apk/release/*.apk
           if-no-files-found: error

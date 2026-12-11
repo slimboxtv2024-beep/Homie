@@ -1,6 +1,7 @@
 package ru.iptvsimple.home
 
 import android.util.Log
+import android.content.Context
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -10,6 +11,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.tv.material3.Text
@@ -34,18 +36,23 @@ private sealed interface WeatherState {
 
 @Composable
 fun WeatherSummary() {
-    var state by remember { mutableStateOf<WeatherState>(WeatherState.Loading) }
+    val context = LocalContext.current
+    val cached = remember { readCachedWeather(context) }
+    var state by remember { mutableStateOf<WeatherState>(cached ?: WeatherState.Loading) }
 
     LaunchedEffect(Unit) {
+        // Delay the first request so the launcher screen is not blocked during startup.
+        delay(5_000)
         while (true) {
             state = try {
                 withContext(Dispatchers.IO) { fetchKokshetauWeather() }
+                    .also { writeCachedWeather(context, it) }
             } catch (exception: IOException) {
                 Log.w(WEATHER_TAG, "Weather request failed", exception)
-                WeatherState.Unavailable
+                readCachedWeather(context) ?: WeatherState.Unavailable
             } catch (exception: JSONException) {
                 Log.w(WEATHER_TAG, "Could not read weather response", exception)
-                WeatherState.Unavailable
+                readCachedWeather(context) ?: WeatherState.Unavailable
             }
             delay(WEATHER_REFRESH_INTERVAL_MS)
         }
@@ -109,4 +116,22 @@ private fun weatherConditionResource(code: Int): Int = when (code) {
     85, 86 -> R.string.weather_snow_showers
     95, 96, 99 -> R.string.weather_thunderstorm
     else -> R.string.weather_unknown
+}
+
+private fun readCachedWeather(context: Context): WeatherState.Current? {
+    val prefs = context.getSharedPreferences("weather", Context.MODE_PRIVATE)
+    val temperature = prefs.getFloat("temperature", Float.NaN)
+    val code = prefs.getInt("code", -1)
+    val cachedAt = prefs.getLong("cached_at", 0)
+    val freshFor = 2 * 60 * 60 * 1000L
+    if (temperature.isNaN() || code < 0 || System.currentTimeMillis() - cachedAt > freshFor) return null
+    return WeatherState.Current(temperature.roundToInt(), code)
+}
+
+private fun writeCachedWeather(context: Context, weather: WeatherState.Current) {
+    context.getSharedPreferences("weather", Context.MODE_PRIVATE).edit()
+        .putFloat("temperature", weather.temperatureC.toFloat())
+        .putInt("code", weather.code)
+        .putLong("cached_at", System.currentTimeMillis())
+        .apply()
 }
