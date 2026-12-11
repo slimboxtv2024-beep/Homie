@@ -75,7 +75,7 @@ private val HorizontalPivot = PivotScroll(0.12f)
 private data class Moving(val pkg: String)
 
 /**
- * Главный экран: часы, кнопка настроек, ряды пользователя и «Остальные приложения».
+ * Главный экран: часы, погода, кнопка настроек, ряды пользователя и «Остальные приложения».
  * [focusHome] меняется при каждом нажатии «Домой» — фокус возвращается на первую плитку.
  */
 @Composable
@@ -290,7 +290,10 @@ private fun Header(config: HomeConfig, moving: Boolean, settingsRequester: Focus
             .fillMaxWidth()
             .padding(top = 26.dp, bottom = 10.dp),
     ) {
-        if (config.showClock) HomeClock()
+        Column(Modifier.align(Alignment.TopStart)) {
+            if (config.showClock) HomeClock()
+            WeatherSummary()
+        }
         if (moving) {
             Text(
                 stringResource(R.string.moving_hint),

@@ -40,6 +40,21 @@
 
     <string name="net_none">Нет сети</string>
     <string name="net_cable">Сеть по кабелю</string>
+    <string name="weather_loading">Кокшетау · загружаю погоду…</string>
+    <string name="weather_unavailable">Кокшетау · погода недоступна · Open-Meteo</string>
+    <string name="weather_summary">Кокшетау · %1$d°C · %2$s · Open-Meteo</string>
+    <string name="weather_clear">Ясно</string>
+    <string name="weather_mostly_clear">Преимущественно ясно</string>
+    <string name="weather_partly_cloudy">Переменная облачность</string>
+    <string name="weather_overcast">Пасмурно</string>
+    <string name="weather_fog">Туман</string>
+    <string name="weather_drizzle">Морось</string>
+    <string name="weather_rain">Дождь</string>
+    <string name="weather_snow">Снег</string>
+    <string name="weather_showers">Ливень</string>
+    <string name="weather_snow_showers">Снегопад</string>
+    <string name="weather_thunderstorm">Гроза</string>
+    <string name="weather_unknown">Неизвестно</string>
     <string name="power">Питание</string>
     <string name="settings">Настройки</string>
     <string name="sleep">Спящий режим</string>
@@ -126,7 +141,7 @@
     <string name="update_latest">Последняя версия</string>
     <string name="update_no_connection">Нет связи с GitHub</string>
     <string name="update_available">Есть версия %1$s</string>
-    <string name="updates_note">Раз в сутки Homie смотрит, нет ли нового выпуска на GitHub, и предлагает поставить. Больше никуда ничего не отправляется.</string>
+    <string name="updates_note">Раз в сутки Homie ищет новые версии на GitHub. Погода запрашивается на Open-Meteo для Кокшетау; личные данные не отправляются.</string>
     <string name="update_title">Вышла Homie %1$s</string>
     <string name="update_subtitle">Сейчас стоит %1$s. После обновления главный экран перезапустится.</string>
     <string name="update_now">Обновить</string>

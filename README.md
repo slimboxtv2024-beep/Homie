@@ -3,8 +3,9 @@
 **A clean, tvOS‑inspired home screen for Android TV boxes, Google TV and cheap Amlogic / Rockchip
 TV boxes.** Replace the cluttered stock Android TV launcher with calm rows of app tiles, smooth
 focus animations, a parallax lift and glossy highlight — the way Apple TV feels — all set up with
-the remote. No ads, analytics or tracking. Internet access is used only to check GitHub releases
-once a day and download updates; update checks are on by default and can be turned off in Settings.
+the remote. No ads, analytics or tracking. Internet access is used for daily GitHub release checks,
+update downloads, and weather requests to Open-Meteo for Kokshetau. Weather requests send only the
+fixed city coordinates; no personal data is sent. Update checks can be turned off in Settings.
 Free and open source (GPL‑3.0).
 
 ![Homie home screen: Apple TV style rows of apps on Android TV](docs/screenshots/en-home.jpg)
@@ -33,7 +34,7 @@ Free and open source (GPL‑3.0).
 - **Backgrounds.** Nature photos that change every 10 minutes, one photo from the gallery,
   dark or blue.
 - **Status buttons.** Network (Wi‑Fi strength, Ethernet or "no network"), power (sleep,
-  restart), settings.
+  restart), settings. Current weather for Kokshetau is shown with Open-Meteo attribution.
 - **Autostart.** Open a chosen app (for example IPTV) automatically after the box boots.
 - **Android boot animation (root).** Replace only the Android boot animation with a clean
   Homie wordmark and a progress bar — or with your own image (`/sdcard/Homie/boot-logo.png`,
@@ -42,8 +43,9 @@ Free and open source (GPL‑3.0).
   bootloader logo / ODM image changed by older Homie versions when the old backup verifies;
   unverified parts are left as is with a warning. Homie / Your Image leave the bootloader logo unchanged.
 - **English and Russian** — follows the system language.
-- **Private.** No ads, analytics or tracking. The INTERNET permission is used only to check
-  GitHub releases once a day and download updates. Update checks are on by default and can be
+- **Private.** No ads, analytics or tracking. The INTERNET permission is used for daily GitHub
+  release checks, update downloads, and weather requests to Open-Meteo for Kokshetau. Weather
+  requests send only the fixed city coordinates; no personal data is sent. Update checks can be
   turned off in Settings.
 
 Works on Android 8.0+ TV devices: Android TV boxes (X96, H96, Tanix, Mecool, Ugoos…),
@@ -92,8 +94,9 @@ Google LLC. App logos in the screenshots belong to their owners.
 
 **Homie — главный экран в стиле Apple TV для приставок на Android TV.** Заменяет стандартный
 лаунчер на спокойные ряды плиток с плавной анимацией фокуса, как на Apple TV. Всё настраивается
-пультом. Без рекламы, аналитики и слежки. Разрешение INTERNET используется только для проверки
-релизов GitHub раз в сутки и скачивания обновлений. Проверка включена по умолчанию и отключается
+пультом. Без рекламы, аналитики и слежки. Разрешение INTERNET используется для ежедневной проверки
+релизов GitHub, скачивания обновлений и запроса погоды в Кокшетау с Open-Meteo. Отправляются только
+фиксированные координаты города, личные данные не отправляются. Проверку обновлений можно отключить
 в настройках.
 
 - **Ряды приложений.** Первый ряд — «док» на матовой подложке, ниже свои ряды
