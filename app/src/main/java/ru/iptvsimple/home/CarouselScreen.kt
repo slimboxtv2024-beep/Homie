@@ -146,7 +146,10 @@ fun CarouselScreen(
         ClassicBackdrop()
         Column(Modifier.fillMaxSize().padding(horizontal = 44.dp)) {
             Box(Modifier.fillMaxWidth().padding(top = 26.dp)) {
-                if (config.showClock) ClassicClock()
+                Column(Modifier.align(Alignment.TopStart)) {
+                    if (config.showClock) ClassicClock()
+                    WeatherSummary()
+                }
                 StatusBar(settingsRequester, onOpenSettings, Modifier.align(Alignment.TopEnd), focusHome)
             }
             // Кнопки рядов: выбранный ряд — голубое выпуклое стекло.
