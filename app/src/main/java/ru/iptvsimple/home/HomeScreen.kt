@@ -290,9 +290,16 @@ private fun Header(config: HomeConfig, moving: Boolean, settingsRequester: Focus
             .fillMaxWidth()
             .padding(top = 26.dp, bottom = 10.dp),
     ) {
-        Column(Modifier.align(Alignment.TopStart)) {
+        Row(
+            Modifier.align(Alignment.TopStart),
+            verticalAlignment = Alignment.Top,
+        ) {
             if (config.showClock) HomeClock()
-            WeatherSummary()
+            WeatherSummary(
+                fontSize = ts(40f),
+                fontWeight = FontWeight.Light,
+                modifier = Modifier.padding(start = 24.dp, top = 2.dp),
+            )
         }
         if (moving) {
             Text(

@@ -43,6 +43,7 @@
     <string name="weather_loading">Кокшетау · загружаю погоду…</string>
     <string name="weather_unavailable">Кокшетау · погода недоступна · Open-Meteo</string>
     <string name="weather_summary">Кокшетау · %1$d°C · %2$s · Open-Meteo</string>
+    <string name="weather_compact">%1$d°C · %2$s</string>
     <string name="weather_clear">Ясно</string>
     <string name="weather_mostly_clear">Преимущественно ясно</string>
     <string name="weather_partly_cloudy">Переменная облачность</string>

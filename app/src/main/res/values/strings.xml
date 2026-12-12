@@ -48,6 +48,7 @@
     <string name="weather_loading">Kokshetau · Loading weather…</string>
     <string name="weather_unavailable">Kokshetau · Weather unavailable · Open-Meteo</string>
     <string name="weather_summary">Kokshetau · %1$d°C · %2$s · Open-Meteo</string>
+    <string name="weather_compact">%1$d°C · %2$s</string>
     <string name="weather_clear">Clear</string>
     <string name="weather_mostly_clear">Mostly clear</string>
     <string name="weather_partly_cloudy">Partly cloudy</string>

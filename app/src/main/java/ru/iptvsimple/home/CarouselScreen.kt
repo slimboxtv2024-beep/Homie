@@ -146,9 +146,16 @@ fun CarouselScreen(
         ClassicBackdrop()
         Column(Modifier.fillMaxSize().padding(horizontal = 44.dp)) {
             Box(Modifier.fillMaxWidth().padding(top = 26.dp)) {
-                Column(Modifier.align(Alignment.TopStart)) {
+                Row(
+                    Modifier.align(Alignment.TopStart),
+                    verticalAlignment = Alignment.Top,
+                ) {
                     if (config.showClock) ClassicClock()
-                    WeatherSummary()
+                    WeatherSummary(
+                        fontSize = ts(40f),
+                        fontWeight = FontWeight.Light,
+                        modifier = Modifier.padding(start = 24.dp, top = 2.dp),
+                    )
                 }
                 StatusBar(settingsRequester, onOpenSettings, Modifier.align(Alignment.TopEnd), focusHome)
             }

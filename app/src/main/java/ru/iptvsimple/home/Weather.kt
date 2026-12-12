@@ -13,6 +13,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.tv.material3.Text
 import kotlinx.coroutines.Dispatchers
@@ -35,7 +37,11 @@ private sealed interface WeatherState {
 }
 
 @Composable
-fun WeatherSummary() {
+fun WeatherSummary(
+    fontSize: TextUnit = ts(13f),
+    fontWeight: FontWeight = FontWeight.Normal,
+    modifier: Modifier = Modifier,
+) {
     val context = LocalContext.current
     val cached = remember { readCachedWeather(context) }
     var state by remember { mutableStateOf<WeatherState>(cached ?: WeatherState.Loading) }
@@ -62,7 +68,7 @@ fun WeatherSummary() {
         WeatherState.Loading -> stringResource(R.string.weather_loading)
         WeatherState.Unavailable -> stringResource(R.string.weather_unavailable)
         is WeatherState.Current -> stringResource(
-            R.string.weather_summary,
+            R.string.weather_compact,
             weather.temperatureC,
             stringResource(weatherConditionResource(weather.code)),
         )
@@ -70,10 +76,11 @@ fun WeatherSummary() {
     Text(
         text = text,
         color = Palette.InkSoft,
-        fontSize = ts(13f),
+        fontSize = fontSize,
+        fontWeight = fontWeight,
         maxLines = 1,
         overflow = TextOverflow.Ellipsis,
-        modifier = Modifier.padding(top = 8.dp),
+        modifier = modifier,
     )
 }
 
