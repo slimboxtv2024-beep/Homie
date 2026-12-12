@@ -12,8 +12,11 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.tv.material3.Text
@@ -65,13 +68,24 @@ fun WeatherSummary(
     }
 
     val text = when (val weather = state) {
-        WeatherState.Loading -> stringResource(R.string.weather_loading)
-        WeatherState.Unavailable -> stringResource(R.string.weather_unavailable)
-        is WeatherState.Current -> stringResource(
-            R.string.weather_compact,
-            weather.temperatureC,
-            stringResource(weatherConditionResource(weather.code)),
-        )
+        WeatherState.Loading -> buildAnnotatedString {
+            append(stringResource(R.string.weather_loading))
+        }
+        WeatherState.Unavailable -> buildAnnotatedString {
+            append(stringResource(R.string.weather_unavailable))
+        }
+        is WeatherState.Current -> {
+            val condition = stringResource(weatherConditionResource(weather.code))
+            val temperature = stringResource(R.string.weather_temperature, weather.temperatureC)
+            buildAnnotatedString {
+                withStyle(SpanStyle(fontSize = fontSize, fontWeight = fontWeight)) {
+                    append(temperature)
+                }
+                withStyle(SpanStyle(fontSize = ts(14f))) {
+                    append(" · $condition")
+                }
+            }
+        }
     }
     Text(
         text = text,
