@@ -1,9 +1,14 @@
 package ru.iptvsimple.home
 
-import android.util.Log
+import android.content.BroadcastReceiver
 import android.content.Context
+import android.content.Intent
+import android.content.IntentFilter
+import android.os.Build
+import android.util.Log
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -21,7 +26,9 @@ import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.tv.material3.Text
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.coroutines.withContext
 import org.json.JSONException
 import org.json.JSONObject
@@ -48,8 +55,31 @@ fun WeatherSummary(
     val context = LocalContext.current
     val cached = remember { readCachedWeather(context) }
     var state by remember { mutableStateOf<WeatherState>(cached ?: WeatherState.Loading) }
+    val refreshRequests = remember { Channel<Unit>(Channel.CONFLATED) }
 
-    LaunchedEffect(Unit) {
+    DisposableEffect(context, refreshRequests) {
+        val receiver = object : BroadcastReceiver() {
+            override fun onReceive(context: Context, intent: Intent) {
+                refreshRequests.trySend(Unit)
+            }
+        }
+        val filter = IntentFilter().apply {
+            addAction(Intent.ACTION_SCREEN_ON)
+            addAction(Intent.ACTION_USER_PRESENT)
+        }
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            context.registerReceiver(receiver, filter, Context.RECEIVER_NOT_EXPORTED)
+        } else {
+            @Suppress("DEPRECATION")
+            context.registerReceiver(receiver, filter)
+        }
+        onDispose {
+            context.unregisterReceiver(receiver)
+            refreshRequests.close()
+        }
+    }
+
+    LaunchedEffect(context, refreshRequests) {
         // Delay the first request so the launcher screen is not blocked during startup.
         delay(5_000)
         while (true) {
@@ -63,7 +93,12 @@ fun WeatherSummary(
                 Log.w(WEATHER_TAG, "Could not read weather response", exception)
                 readCachedWeather(context) ?: WeatherState.Unavailable
             }
-            delay(WEATHER_REFRESH_INTERVAL_MS)
+            // Some TVs send both screen-on and user-present on wake; coalesce them.
+            withTimeoutOrNull(WEATHER_REFRESH_INTERVAL_MS) {
+                refreshRequests.receive()
+                delay(2_000)
+                while (refreshRequests.tryReceive().isSuccess) Unit
+            }
         }
     }
 
